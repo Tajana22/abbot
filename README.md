@@ -198,7 +198,7 @@ DevOps / Automation / AI Infrastructure Test Assignment
 ### Chat History
 
 - Maintains up to 10 recent messages per chat to provide context for AI responses.  
-- The chat history structure is a dictionary keyed by chat ID, storing a list of message dictionaries with roles (`system`, `user`, `assistant`) and content.
+- The chat history is a dictionary keyed by chat ID, storing a list of message dictionaries with roles (`system`, `user`, `assistant`) and content.
 
 ### System Prompt
 
@@ -207,7 +207,7 @@ DevOps / Automation / AI Infrastructure Test Assignment
 ### Response Cleaner
 
 - Removes common greetings from AI responses to keep replies concise and relevant.  
-- Uses regex to strip greetings at the start of responses iteratively.
+- Uses regex to iteratively strip greetings at the start of responses.
 
 ### Telegram Message Sender
 
