@@ -120,7 +120,10 @@ def get_messages(chat_id, user_message):
 def ask_chatgpt(chat_id: int, user_text: str) -> str:
     try:
         if not client:
+            logger.error("OpenAI client is not initialized")
             return "❌ AI service not configured"
+
+        logger.info("Sending request to OpenAI. Chat ID: %s", chat_id)
 
         messages = get_messages(chat_id, user_text)
 
@@ -129,14 +132,28 @@ def ask_chatgpt(chat_id: int, user_text: str) -> str:
             messages=messages
         )
 
-        reply = response.choices[0].message.content.strip()
+        reply = response.choices[0].message.content
 
-        chat_history[chat_id].append({"role": "assistant", "content": reply})
+        if not reply:
+            logger.error("OpenAI returned empty response")
+            return "❌ Empty AI response"
 
+        reply = reply.strip()
+
+        chat_history[chat_id].append({
+            "role": "assistant",
+            "content": reply
+        })
+
+        logger.info("OpenAI response received successfully")
         return reply
 
     except Exception as e:
-        logger.error(f"ChatGPT error: {e}", exc_info=True)
+        logger.exception(
+            "OpenAI API ERROR: %s: %s",
+            type(e).__name__,
+            str(e)
+        )
         return "❌ Error generating response"
 
 # ================================
